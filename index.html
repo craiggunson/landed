@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#263a39">
-  <title>Stillspace — Make room for what matters</title>
+  <title>Lando — A moment of calm</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@
       flex-direction: column;
     }
 
-    .topbar, .bottom, .brand, .status, .scene, .quote-heading {
+    .topbar, .bottom, .brand, .status, .scene {
       display: flex;
       align-items: center;
     }
@@ -62,7 +62,7 @@
     .topbar { justify-content: space-between; gap: 20px; }
     .brand { gap: 11px; font-size: 15px; font-weight: 700; letter-spacing: -.04em; }
     .brand-mark { width: 30px; height: 30px; }
-    .top-label, .status, .eyebrow, .quote-heading, .scene-label {
+    .top-label, .status, .eyebrow, .scene-label {
       font-size: 10px;
       font-weight: 700;
       letter-spacing: .17em;
@@ -83,16 +83,10 @@
     .eyebrow { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.8); }
     .eyebrow::before { width: 29px; height: 1px; content: ""; background: #d3ddc8; }
     .clock { margin-top: 21px; font-size: clamp(70px, 10.4vw, 150px); font-weight: 400; line-height: .96; letter-spacing: -.075em; }
-    h1 { margin: 18px 0 0; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(48px, 6.2vw, 88px); font-weight: 400; line-height: 1.03; letter-spacing: -.045em; }
-    h1 em { font-weight: 400; color: #d8e6d3; }
+    h1 { max-width: 900px; margin: 18px 0 0; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(48px, 6.2vw, 88px); font-weight: 400; line-height: 1.03; letter-spacing: -.045em; }
     .intro { max-width: 390px; margin: 24px 0 0; color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.8; }
 
-    .bottom { justify-content: space-between; align-items: flex-end; gap: 35px; }
-    .quote { max-width: 650px; }
-    .quote-heading { gap: 10px; color: rgba(255,255,255,.65); }
-    .sparkle { font-size: 16px; color: #d8e6d3; }
-    blockquote { margin: 12px 0 0; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(19px, 2vw, 27px); font-weight: 400; line-height: 1.3; }
-    .quote-credit { margin: 8px 0 0; color: rgba(255,255,255,.57); font-size: 11px; letter-spacing: .04em; }
+    .bottom { justify-content: flex-end; align-items: flex-end; gap: 35px; }
     .scene { flex-shrink: 0; gap: 15px; }
     .scene-copy { text-align: right; }
     .scene-label { color: rgba(255,255,255,.58); }
@@ -121,8 +115,6 @@
       h1 { font-size: clamp(47px, 11vw, 68px); }
       .intro { font-size: 14px; }
       .bottom { align-items: flex-end; gap: 18px; }
-      .quote-heading { font-size: 9px; }
-      blockquote { font-size: 19px; }
       .scene-copy { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -149,16 +141,11 @@
     <main>
       <div class="eyebrow"><span id="greeting">A moment for yourself</span><span> / </span><span id="date"></span></div>
       <div class="clock" id="clock" aria-label="Current time"></div>
-      <h1>Make room for<br><em>what matters.</em></h1>
+      <h1 id="quote"></h1>
       <p class="intro">A quieter corner of the internet, just for you. Take a breath and begin wherever you are.</p>
     </main>
 
     <footer class="bottom">
-      <div class="quote">
-        <div class="quote-heading"><span class="sparkle" aria-hidden="true">✳</span> A little thought for today</div>
-        <blockquote id="quote"></blockquote>
-        <p class="quote-credit">A note from Stillspace</p>
-      </div>
       <div class="scene">
         <div class="scene-copy">
           <div class="scene-label">Your moment of calm</div>
