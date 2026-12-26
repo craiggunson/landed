@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263a39">
+  <title>Stillspace — Make room for what matters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "DM Sans", sans-serif;
+      color: #fff;
+      background: #263a39;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: #526461 center / cover no-repeat;
+      transition: background-image 400ms ease;
+    }
+
+    .background::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(90deg, rgba(14, 28, 28, .64), rgba(17, 29, 28, .2) 70%),
+        linear-gradient(0deg, rgba(10, 23, 24, .72), transparent 38%, rgba(12, 27, 27, .23));
+    }
+
+    .page {
+      width: min(100%, 1800px);
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: auto;
+      padding: 38px 6.1% 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar, .bottom, .brand, .status, .scene, .quote-heading {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar { justify-content: space-between; gap: 20px; }
+    .brand { gap: 11px; font-size: 15px; font-weight: 700; letter-spacing: -.04em; }
+    .brand-mark { width: 30px; height: 30px; }
+    .top-label, .status, .eyebrow, .quote-heading, .scene-label, .focus-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .top-label { margin-left: 22px; color: rgba(255,255,255,.55); }
+    .status { gap: 9px; color: rgba(255,255,255,.82); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #bed6b9; box-shadow: 0 0 12px #bed6b9; }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 72px 0 78px;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.8); }
+    .eyebrow::before { width: 29px; height: 1px; content: ""; background: #d3ddc8; }
+    .clock { margin-top: 21px; font-size: clamp(70px, 10.4vw, 150px); font-weight: 400; line-height: .96; letter-spacing: -.075em; }
+    h1 { margin: 18px 0 0; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(48px, 6.2vw, 88px); font-weight: 400; line-height: 1.03; letter-spacing: -.045em; }
+    h1 em { font-weight: 400; color: #d8e6d3; }
+    .intro { max-width: 390px; margin: 24px 0 0; color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.8; }
+
+    .focus { width: min(100%, 385px); margin-top: 33px; }
+    .focus-label { display: block; margin-bottom: 12px; color: rgba(255,255,255,.72); }
+    .focus-form { display: flex; align-items: center; border-bottom: 1px solid rgba(255,255,255,.55); }
+    .focus-form:focus-within { border-color: #fff; }
+    .focus input { width: 100%; padding: 11px 0 13px; border: 0; outline: 0; background: transparent; color: #fff; font-size: 15px; }
+    .focus input::placeholder { color: rgba(255,255,255,.55); }
+    .focus button { padding: 8px 0 8px 15px; border: 0; background: none; cursor: pointer; font-size: 22px; }
+    .focus-message { min-height: 16px; margin: 8px 0 0; color: rgba(255,255,255,.75); font-size: 11px; }
+
+    .bottom { justify-content: space-between; align-items: flex-end; gap: 35px; }
+    .quote { max-width: 650px; }
+    .quote-heading { gap: 10px; color: rgba(255,255,255,.65); }
+    .sparkle { font-size: 16px; color: #d8e6d3; }
+    blockquote { margin: 12px 0 0; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(19px, 2vw, 27px); font-weight: 400; line-height: 1.3; }
+    .quote-credit { margin: 8px 0 0; color: rgba(255,255,255,.57); font-size: 11px; letter-spacing: .04em; }
+    .scene { flex-shrink: 0; gap: 15px; }
+    .scene-copy { text-align: right; }
+    .scene-label { color: rgba(255,255,255,.58); }
+    .scene-name { margin-top: 6px; font-size: 12px; }
+    .next-scene {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.48);
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .next-scene:hover { background: rgba(255,255,255,.2); transform: rotate(30deg); }
+    button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    .next-scene svg { width: 17px; height: 17px; }
+
+    @media (max-width: 600px) {
+      .page { padding: 25px 7% 25px; }
+      .top-label { display: none; }
+      .status { font-size: 9px; }
+      main { padding: 75px 0 70px; }
+      .clock { font-size: clamp(68px, 18vw, 100px); }
+      h1 { font-size: clamp(47px, 11vw, 68px); }
+      .intro { font-size: 14px; }
+      .bottom { align-items: flex-end; gap: 18px; }
+      .quote-heading { font-size: 9px; }
+      blockquote { font-size: 19px; }
+      .scene-copy { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background" id="background" aria-hidden="true"></div>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-opacity=".8"/>
+          <path d="M7.5 19c3-4 5.2-5.8 8.5-2.1 3.3-3.7 5.5-1.9 8.5 2.1M9.5 22h13" stroke="currentColor" stroke-linecap="round"/>
+          <circle cx="16" cy="10" r="2" fill="currentColor"/>
+        </svg>
+        <span>stillspace</span>
+        <span class="top-label">A little space to just be</span>
+      </div>
+      <div class="status"><span class="status-dot"></span> Take a breath</div>
+    </header>
+
+    <main>
+      <div class="eyebrow"><span id="greeting">A moment for yourself</span><span> / </span><span id="date"></span></div>
+      <div class="clock" id="clock" aria-label="Current time"></div>
+      <h1>Make room for<br><em>what matters.</em></h1>
+      <p class="intro">A quieter corner of the internet, just for you. Take a breath and begin wherever you are.</p>
+
+      <div class="focus">
+        <label class="focus-label" for="intention">Your intention for today</label>
+        <form class="focus-form" id="focus-form">
+          <input id="intention" type="text" maxlength="120" placeholder="What would you like to focus on?" autocomplete="off">
+          <button type="submit" aria-label="Save intention">↗</button>
+        </form>
+        <p class="focus-message" id="focus-message" aria-live="polite"></p>
+      </div>
+    </main>
+
+    <footer class="bottom">
+      <div class="quote">
+        <div class="quote-heading"><span class="sparkle" aria-hidden="true">✳</span> A little thought for today</div>
+        <blockquote id="quote"></blockquote>
+        <p class="quote-credit">A note from Stillspace</p>
+      </div>
+      <div class="scene">
+        <div class="scene-copy">
+          <div class="scene-label">Your moment of calm</div>
+          <div class="scene-name" id="scene-name"></div>
+        </div>
+        <button class="next-scene" id="next-scene" type="button" aria-label="Show another landscape and quote" title="Another moment of calm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 7v5h-5M4 17v-5h5"/>
+            <path d="M5.7 9a7 7 0 0 1 11.6-2L20 12M4 12l2.7 5a7 7 0 0 0 11.6-2"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const scenes = [
+      { name: "A quiet mountain morning", image: "photo-1470770841072-f978cf4d019e" },
+      { name: "Still waters", image: "photo-1501785888041-af3ef285b470" },
+      { name: "Into the mountains", image: "photo-1464822759023-fed622ff2c3b" },
+      { name: "A forest escape", image: "photo-1448375240586-882707db888b" },
+      { name: "Somewhere by the water", image: "photo-1475924156734-496f6cac6ec1" },
+      { name: "Room to wander", image: "photo-1433086966358-54859d0ed716" }
+    ];
+    const quotes = [
+      "You don’t have to do it all. Just begin with what matters.",
+      "A little progress is still a beautiful place to begin.",
+      "Give yourself the same patience you give your dreams.",
+      "There is room to grow at your own pace.",
+      "The next small step is enough for today.",
+      "You can start again as many times as you need.",
+      "Make space for the things that make you feel alive.",
+      "Even the quiet moments are moving you forward.",
+      "Let today be less about perfect and more about present.",
+      "Take your time. Good things are allowed to unfold slowly."
+    ];
+
+    const background = document.getElementById("background");
+    const quote = document.getElementById("quote");
+    const sceneName = document.getElementById("scene-name");
+    const intention = document.getElementById("intention");
+    const focusMessage = document.getElementById("focus-message");
+    let lastScene = -1;
+    let lastQuote = -1;
+
+    function readStored(key) {
+      try { return localStorage.getItem(key); }
+      catch { return null; }
+    }
+
+    function store(key, value) {
+      try { localStorage.setItem(key, value); return true; }
+      catch { return false; }
+    }
+
+    function nextIndex(length, previous) {
+      const old = Number(previous);
+      if (previous === null || !Number.isInteger(old) || old < 0 || old >= length) {
+        return Math.floor(Math.random() * length);
+      }
+      const next = Math.floor(Math.random() * (length - 1));
+      return next >= old ? next + 1 : next;
+    }
+
+    function showMoment() {
+      lastScene = nextIndex(scenes.length, lastScene === -1 ? readStored("stillspace-scene") : lastScene);
+      lastQuote = nextIndex(quotes.length, lastQuote === -1 ? readStored("stillspace-quote") : lastQuote);
+      const scene = scenes[lastScene];
+      background.style.backgroundImage = `url("https://images.unsplash.com/${scene.image}?auto=format&fit=crop&w=2400&q=85")`;
+      sceneName.textContent = scene.name;
+      quote.textContent = `“${quotes[lastQuote]}”`;
+      store("stillspace-scene", String(lastScene));
+      store("stillspace-quote", String(lastQuote));
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = new Intl.DateTimeFormat(undefined, {
+        hour: "numeric", minute: "2-digit"
+      }).format(now);
+      document.getElementById("date").textContent = new Intl.DateTimeFormat(undefined, {
+        weekday: "long", month: "long", day: "numeric"
+      }).format(now);
+      const hour = now.getHours();
+      document.getElementById("greeting").textContent = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    }
+
+    intention.value = readStored("stillspace-intention") || "";
+    document.getElementById("focus-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const saved = store("stillspace-intention", intention.value.trim());
+      focusMessage.textContent = saved ? "Your intention is saved for this browser." : "Your browser couldn’t save this intention.";
+    });
+    document.getElementById("next-scene").addEventListener("click", showMoment);
+    showMoment();
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
