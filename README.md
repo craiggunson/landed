@@ -8,6 +8,4 @@ in the lower-right corner to see another landscape and quote.
 
 ## Getting started
 
-Open `index.html` in a browser. An internet connection is needed for the
-landscape images, fonts, and weather. The weather uses an approximate
-IP-based location and displays the temperature in Celsius.
+Open https://craiggunson.github.io/lando/ in a browser. An internet connection is needed for the landscape images, fonts, and weather. The weather uses an approximate IP-based location and displays the temperature in Celsius.
