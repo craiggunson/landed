@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#263a39">
-  <title>Lando — A moment of calm</title>
+  <title>Lando</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@
       flex-direction: column;
     }
 
-    .topbar, .bottom, .brand, .status, .scene {
+    .topbar, .bottom, .brand, .header-right, .status, .weather, .scene {
       display: flex;
       align-items: center;
     }
@@ -69,8 +69,11 @@
       text-transform: uppercase;
     }
     .top-label { margin-left: 22px; color: rgba(255,255,255,.55); }
+    .header-right { gap: 25px; }
     .status { gap: 9px; color: rgba(255,255,255,.82); }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #bed6b9; box-shadow: 0 0 12px #bed6b9; }
+    .weather { gap: 9px; font-size: 13px; white-space: nowrap; }
+    .weather svg { width: 19px; height: 19px; flex-shrink: 0; }
 
     main {
       flex: 1;
@@ -110,12 +113,17 @@
       .page { padding: 25px 7% 25px; }
       .top-label { display: none; }
       .status { font-size: 9px; }
+      .header-right { gap: 15px; }
+      .weather { font-size: 12px; }
       main { padding: 75px 0 70px; }
       .clock { font-size: clamp(68px, 18vw, 100px); }
       h1 { font-size: clamp(47px, 11vw, 68px); }
       .intro { font-size: 14px; }
       .bottom { align-items: flex-end; gap: 18px; }
       .scene-copy { display: none; }
+    }
+    @media (max-width: 430px) {
+      .status { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0s !important; }
@@ -135,7 +143,16 @@
         <span>lando</span>
         <span class="top-label">A little space to just be</span>
       </div>
-      <div class="status"><span class="status-dot"></span> Take a breath</div>
+      <div class="header-right">
+        <div class="status"><span class="status-dot"></span> Take a breath</div>
+        <div class="weather" aria-live="polite" title="Approximate location from your IP; weather from Open-Meteo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+          </svg>
+          <span id="weather">Loading weather…</span>
+        </div>
+      </div>
     </header>
 
     <main>
@@ -230,10 +247,37 @@
       document.getElementById("greeting").textContent = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
     }
 
+    async function updateWeather() {
+      const display = document.getElementById("weather");
+      try {
+        const locationResponse = await fetch("https://ipwho.is/");
+        if (!locationResponse.ok) throw new Error("Location service request failed");
+        const location = await locationResponse.json();
+        if (!location.success || typeof location.city !== "string" || !location.city.trim() ||
+            !Number.isFinite(location.latitude) || !Number.isFinite(location.longitude)) {
+          throw new Error("Location service returned incomplete data");
+        }
+
+        const latitude = location.latitude.toFixed(1);
+        const longitude = location.longitude.toFixed(1);
+        const weatherResponse = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m`);
+        if (!weatherResponse.ok) throw new Error("Weather service request failed");
+        const weather = await weatherResponse.json();
+        const temperature = weather.current?.temperature_2m;
+        if (!Number.isFinite(temperature)) throw new Error("Weather service returned incomplete data");
+        display.textContent = `${location.city} · ${Math.round(temperature)}°C`;
+      } catch (error) {
+        console.warn("Unable to load local weather:", error);
+        display.textContent = "Weather unavailable";
+      }
+    }
+
     document.getElementById("next-scene").addEventListener("click", showMoment);
     showMoment();
     updateClock();
+    updateWeather();
     setInterval(updateClock, 1000);
+    setInterval(updateWeather, 15 * 60 * 1000);
   </script>
 </body>
 </html>
